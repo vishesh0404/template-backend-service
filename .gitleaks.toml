@@ -1,0 +1,9 @@
+title = "Norden template secret scan"
+
+[allowlist]
+description = "Placeholders, fixtures, and the local CI database role"
+paths = [
+  '''\.env\.example''',
+  '''tests/''',
+  '''\.github/workflows/ci\.yml''',
+]

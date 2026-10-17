@@ -1,0 +1,53 @@
+[project]
+name = "template-backend-service"
+version = "0.1.0"
+description = "Reusable FastAPI service template for independently deployable Norden Technology products."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "alembic>=1.14.0,<2",
+    "fastapi>=0.115.6,<1",
+    "httpx>=0.28.1,<1",
+    "psycopg[binary]>=3.2.3,<4",
+    "pydantic>=2.10.4,<3",
+    "pydantic-settings>=2.7.0,<3",
+    "sqlalchemy>=2.0.36,<2.1",
+    "uvicorn[standard]>=0.34.0,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.14.1,<2",
+    "pytest>=9.0.3,<10",
+    "ruff>=0.9.1",
+    "setuptools>=83",
+]
+
+[build-system]
+requires = ["setuptools>=83"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["app", "tests"]
+extend-exclude = ["migrations/script.py.mako"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["app"]
+warn_unused_ignores = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+check_untyped_defs = true
