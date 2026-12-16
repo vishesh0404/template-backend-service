@@ -1,6 +1,6 @@
 # template-backend-service
 
-Reusable Python backend skeleton for an independently deployable Norden Technology API.
+Reusable Python backend skeleton for an independently deployable Business Technology API.
 
 This repository is a GitHub template. Generate a new private repository from it, then rename the service. It does not contain procurement, inventory, grading, or any other business domain.
 
@@ -69,4 +69,4 @@ Runtime and build do not clone or import this template repository.
 
 - Architecture: `platform-docs`
 - HTTP contracts: `platform-contracts`
-- Index: `Norden-Project`
+- Index: `Business-Project`
